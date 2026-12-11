@@ -82,7 +82,7 @@ ul.links li{margin:3px 0}
     <div class="cam"><iframe data-src="https://v.angelcam.com/iframe?v=n8l9xbenl0&autoplay=1&mute=1" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Cooke City facing west"></iframe>
       <div class="cap"><span>In town, facing west toward Yellowstone (live video)</span><a href="https://v.angelcam.com/iframe?v=n8l9xbenl0&autoplay=1&mute=1" target="_blank" rel="noopener">open</a></div></div>
   </div>
-  <p class="note">These two are the only cameras I could find in Cooke City itself. If a stream shows black, press play or use "open".</p>
+  <p class="note">These are the two public cameras in Cooke City itself. If a stream shows black, press play or use "open".</p>
   <h3 style="margin-top:14px">On the winter road in (Gardiner, Mammoth, then east through the park)</h3>
   <div class="grid4" id="nps"></div>
   <p class="note">National Park Service still images. They reload here every 5 minutes; the cameras themselves update on the park's own schedule.</p>
@@ -156,7 +156,7 @@ function cams(){
   $('nps').innerHTML=list.map(([f,n])=>'<div class="cam"><img alt="'+esc(n)+'" src="https://www.nps.gov/webcams-yell/'+f+'?'+Date.now()+'"><div class="cap"><span>'+esc(n)+'</span><a href="https://www.nps.gov/webcams-yell/'+f+'" target="_blank" rel="noopener">open</a></div></div>').join('');
 }
 
-async function getJSON(u){const r=await fetch(u,{headers:{Accept:'application/geo+json, application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function getJSON(u,ms=20000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{headers:{Accept:'application/geo+json, application/json'},signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){throw new Error(e.name==='AbortError'?'no answer':e.message)}finally{clearTimeout(t)}}
 
 async function forecast(elId,title,lat,lon){
   const el=$(elId);
@@ -236,7 +236,7 @@ async function snotel(){
   const u='https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=480:MT:SNTL,670:MT:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate='+dayKey(beg)+'&endDate='+dayKey(end);
   const names={'480:MT:SNTL':['sn-480','Fisher Creek SNOTEL, 9,100 ft'],'670:MT:SNTL':['sn-670','Northeast Entrance SNOTEL, 7,350 ft']};
   try{
-    const data=await getJSON(u);
+    const data=await getJSON(u,12000);
     if(!Array.isArray(data)||!data.length)throw new Error('empty response');
     for(const st of data){
       const n=names[st.stationTriplet];if(!n)continue;
@@ -245,11 +245,15 @@ async function snotel(){
         const code=d.stationElement&&d.stationElement.elementCode;
         for(const v of d.values||[]){const k=String(v.date).slice(0,10);m[k]=m[k]||{date:k};if(code==='SNWD')m[k].depth=v.value;if(code==='WTEQ')m[k].swe=v.value}
       }
-      snotelCard(n[0],n[1],Object.values(m).sort((a,b)=>a.date<b.date?-1:1));
+      const rows=Object.values(m).sort((a,b)=>a.date<b.date?-1:1);
+      snotelCard(n[0],n[1],rows);
+      try{localStorage.setItem('sn:'+st.stationTriplet,JSON.stringify(rows))}catch(e){}
     }
     $('model').innerHTML='';
   }catch(e){
-    for(const k in names)$(names[k][0]).innerHTML='<h3>'+esc(names[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>';
+    for(const k in names){let c=null;try{c=JSON.parse(localStorage.getItem('sn:'+k))}catch(x){}
+      if(c&&c.length){snotelCard(names[k][0],names[k][1],c);$(names[k][0]).insertAdjacentHTML('beforeend','<div class="err">The NRCS server is not answering right now, so this is the last reading this device loaded.</div>');continue}
+      $(names[k][0]).innerHTML='<h3>'+esc(names[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>'}
     modelFallback();
   }
 }
