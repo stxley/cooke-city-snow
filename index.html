@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooke City snow and cams</title>
+<meta name="description" content="Live Cooke City, Montana webcams, avalanche danger, measured snow depth and the 7-day snow forecast for town and the high country.">
+<meta property="og:title" content="Cooke City snow and cams">
+<meta property="og:description" content="Live webcams, avalanche danger, snow depth and the 7-day snow forecast for Cooke City, Montana.">
+<meta name="theme-color" content="#0f1720">
+<style>
+:root{--bg:#0f1720;--card:#18232f;--line:#2a3948;--ink:#e8eef4;--mute:#93a4b5;--snow:#7cc4ff;--hi:#ffd166;--bad:#ff8a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:18px 20px 10px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:24px}
+h2{margin:0 0 10px;font-size:17px}
+h3{margin:0 0 6px;font-size:15px}
+.sub{color:var(--mute);font-size:13px}
+main{padding:0 20px 40px;display:grid;gap:18px;max-width:1500px;margin:0 auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cam{background:#000;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.cam iframe,.cam img{display:block;width:100%;aspect-ratio:16/9;border:0;object-fit:cover;background:#000}
+.cam .cap{padding:7px 10px;background:var(--card);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+a{color:var(--snow)}
+button{background:var(--snow);color:#06202f;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.trip{background:#1d2c3a;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.trip b{color:var(--hi)}
+.big{font-size:30px;font-weight:700;color:var(--snow);line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 12px}
+.stat .lab{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;min-width:0}
+.bar i{display:block;width:100%;background:var(--snow);border-radius:3px 3px 0 0;min-height:1px}
+.bar.trip-day i{background:var(--hi)}
+.bar span{color:var(--mute);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500}
+.note{color:var(--mute);font-size:12.5px;margin-top:8px}
+.err{color:var(--bad);font-size:13px}
+.periods p{margin:6px 0;font-size:13.5px}
+.periods b{color:var(--hi)}
+.banner{border-radius:8px;padding:10px 14px;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.banner.alert{border-color:var(--bad);color:var(--bad)}
+.avy{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.avy .chip{font-weight:800;font-size:20px;padding:10px 16px;border-radius:8px;color:#111;text-transform:uppercase}
+.outlook{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.outlook img{width:100%;border-radius:6px;background:#fff;display:block}
+details.more{margin-top:8px;font-size:13.5px}details.more summary{cursor:pointer;color:var(--snow)}
+@media(max-width:600px){header{padding:14px 12px 8px}main{padding:0 10px 30px}section{padding:12px}.bars{gap:3px}.bar{font-size:10.5px}h1{font-size:21px}}
+ul.links{margin:0;padding-left:18px;columns:2 300px}
+ul.links li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Cooke City snow and cams</h1>
+    <div class="sub">Live cameras, measured snow, and the National Weather Service snow forecast for town and the high country. <span id="stamp"></span></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <div class="trip" id="trip"></div>
+    <button id="refresh">Refresh everything</button>
+  </div>
+</header>
+<main>
+<div id="alerts"></div>
+<section>
+  <h2>Avalanche danger, Cooke City zone</h2>
+  <div id="avy" class="sub">Loading…</div>
+</section>
+
+<section>
+  <h2>Cooke City live cameras</h2>
+  <div class="grid2">
+    <div class="cam"><iframe data-src="https://v.angelcam.com/iframe?v=16lb8vb4l4&autoplay=1&mute=1" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Cooke City facing east"></iframe>
+      <div class="cap"><span>In town, facing east toward the Beartooth and Chief Joseph highways (live video)</span><a href="https://v.angelcam.com/iframe?v=16lb8vb4l4&autoplay=1&mute=1" target="_blank" rel="noopener">open</a></div></div>
+    <div class="cam"><iframe data-src="https://v.angelcam.com/iframe?v=n8l9xbenl0&autoplay=1&mute=1" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Cooke City facing west"></iframe>
+      <div class="cap"><span>In town, facing west toward Yellowstone (live video)</span><a href="https://v.angelcam.com/iframe?v=n8l9xbenl0&autoplay=1&mute=1" target="_blank" rel="noopener">open</a></div></div>
+  </div>
+  <p class="note">These two are the only cameras I could find in Cooke City itself. If a stream shows black, press play or use "open".</p>
+  <h3 style="margin-top:14px">On the winter road in (Gardiner, Mammoth, then east through the park)</h3>
+  <div class="grid4" id="nps"></div>
+  <p class="note">National Park Service still images. They reload here every 5 minutes; the cameras themselves update on the park's own schedule.</p>
+</section>
+
+<section>
+  <h2>Forecast snow, next 7 days (National Weather Service)</h2>
+  <div class="grid2">
+    <div id="fc-town"><h3>In town</h3><div class="sub">Loading…</div></div>
+    <div id="fc-high"><h3>High country near Fisher Creek</h3><div class="sub">Loading…</div></div>
+  </div>
+  <p class="note" id="fc-note">Daily totals add up the NWS gridded snowfall amounts by Mountain-time day. The NWS grid only reaches about 7 days out.</p>
+</section>
+
+<section>
+  <h2>Recent snow, measured (NRCS SNOTEL)</h2>
+  <div class="grid2">
+    <div id="sn-480"><h3>Fisher Creek SNOTEL, 9,100 ft</h3><div class="sub">Loading…</div></div>
+    <div id="sn-670"><h3>Northeast Entrance SNOTEL, 7,350 ft</h3><div class="sub">Loading…</div></div>
+  </div>
+  <p class="note">Fisher Creek is the high-elevation station above town. There is no SNOTEL in Cooke City itself; Northeast Entrance is the nearest valley station, lower than town. "Change" is the change in snow depth on the ground, which runs lower than actual snowfall because the pack settles.</p>
+  <div id="model"></div>
+</section>
+
+<section>
+  <h2>Looking further out (NOAA Climate Prediction Center)</h2>
+  <div class="outlook">
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/" target="_blank" rel="noopener"><img data-o="610day/610prcp.new.gif" alt="6 to 10 day precipitation outlook"></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener"><img data-o="814day/814prcp.new.gif" alt="8 to 14 day precipitation outlook"></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/" target="_blank" rel="noopener"><img data-o="610day/610temp.new.gif" alt="6 to 10 day temperature outlook"></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener"><img data-o="814day/814temp.new.gif" alt="8 to 14 day temperature outlook"></a>
+  </div>
+  <p class="note">Odds of wetter or drier, and warmer or colder, than normal for days 6 to 10 and 8 to 14. Green over the northern Rockies means better odds of snow. These are the first maps that will reach the trip dates.</p>
+</section>
+
+<section>
+  <h2>Go to the source</h2>
+  <ul class="links">
+    <li><a href="https://www.mtavalanche.com/forecast/cooke-city" target="_blank" rel="noopener">GNFAC avalanche forecast, Cooke City</a></li>
+    <li><a href="https://www.mtavalanche.com/weather/stations/fisher-creek" target="_blank" rel="noopener">GNFAC Fisher Creek station page</a></li>
+    <li><a href="https://forecast.weather.gov/MapClick.php?lat=45.0624&lon=-109.9449" target="_blank" rel="noopener">NWS point forecast, high country</a></li>
+    <li><a href="https://forecast.weather.gov/MapClick.php?lat=45.0199&lon=-109.9319" target="_blank" rel="noopener">NWS point forecast, town</a></li>
+    <li><a href="https://wcc.sc.egov.usda.gov/reportGenerator/view/customSingleStationReport/daily/480:MT:SNTL/-14,0/SNWD::value,WTEQ::value" target="_blank" rel="noopener">NRCS Fisher Creek daily report</a></li>
+    <li><a href="https://wcc.sc.egov.usda.gov/reportGenerator/view/customSingleStationReport/daily/670:MT:SNTL/-14,0/SNWD::value,WTEQ::value" target="_blank" rel="noopener">NRCS Northeast Entrance daily report</a></li>
+    <li><a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener">NOAA 8 to 14 day outlook</a></li>
+    <li><a href="https://www.nps.gov/yell/learn/photosmultimedia/webcams.htm" target="_blank" rel="noopener">Yellowstone webcams page</a></li>
+    <li><a href="https://redlodge.com/red_lodge_webcams/" target="_blank" rel="noopener">Red Lodge and Cooke City webcams page</a></li>
+  </ul>
+</section>
+</main>
+
+<script>
+const TZ='America/Denver';
+const LEAVE='2027-01-15', RIDE0='2027-01-18', RIDE1='2027-01-22';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const dayLab=k=>{const d=new Date(k+'T12:00:00Z');return d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})+' '+(d.getUTCMonth()+1)+'/'+d.getUTCDate()};
+const inTrip=k=>k>=LEAVE&&k<=RIDE1;
+const fmt=(v,d=1)=>v==null||isNaN(v)?'–':Number(v).toFixed(d);
+
+function trip(){
+  const today=dayKey(new Date());
+  const days=Math.round((Date.parse(LEAVE+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/864e5);
+  $('trip').innerHTML=days>0?'Leave <b>Fri Jan 15</b>, ride <b>Jan 18–22</b> · <b>'+days+'</b> days to go':'Trip window: leave Fri Jan 15, ride Jan 18–22';
+}
+
+function cams(){
+  document.querySelectorAll('iframe[data-src]').forEach(f=>{f.src=f.dataset.src});
+  const list=[['mammoth_arch.jpg','North Entrance (Gardiner), looking out of the park'],['mammoth_electric.jpg','North Entrance, Electric Peak'],['mammoth_parade.jpg','Mammoth Hot Springs']];
+  $('nps').innerHTML=list.map(([f,n])=>'<div class="cam"><img alt="'+esc(n)+'" src="https://www.nps.gov/webcams-yell/'+f+'?'+Date.now()+'"><div class="cap"><span>'+esc(n)+'</span><a href="https://www.nps.gov/webcams-yell/'+f+'" target="_blank" rel="noopener">open</a></div></div>').join('');
+}
+
+async function getJSON(u){const r=await fetch(u,{headers:{Accept:'application/geo+json, application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+
+async function forecast(elId,title,lat,lon){
+  const el=$(elId);
+  try{
+    const pt=await getJSON('https://api.weather.gov/points/'+lat+','+lon);
+    const [grid,fc]=await Promise.all([getJSON(pt.properties.forecastGridData),getJSON(pt.properties.forecast)]);
+    const elevFt=Math.round(grid.properties.elevation.value*3.28084/10)*10;
+    const byDay={};
+    for(const v of grid.properties.snowfallAmount.values){
+      const k=dayKey(new Date(v.validTime.split('/')[0]));
+      byDay[k]=(byDay[k]||0)+(v.value||0)/25.4;
+    }
+    const keys=Object.keys(byDay).sort();
+    const total=keys.reduce((s,k)=>s+byDay[k],0);
+    const max=Math.max(1,...keys.map(k=>byDay[k]));
+    const bars=keys.map(k=>'<div class="bar'+(inTrip(k)?' trip-day':'')+'"><b>'+fmt(byDay[k])+'"</b><i style="height:'+(byDay[k]/max*75)+'%"></i><span>'+dayLab(k)+'</span></div>').join('');
+    const pp=fc.properties.periods.map(p=>'<p><b>'+esc(p.name)+':</b> '+esc(p.detailedForecast)+'</p>');const periods=pp.slice(0,2).join('')+'<details class="more"><summary>Rest of the week</summary>'+pp.slice(2).join('')+'</details>';
+    const upd=new Date(grid.properties.updateTime).toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    el.innerHTML='<h3>'+esc(title)+' <span class="sub">NWS grid cell at about '+elevFt.toLocaleString()+' ft</span></h3>'+
+      '<div class="stats"><div class="stat"><div class="lab">Forecast total, '+dayLab(keys[0])+' to '+dayLab(keys[keys.length-1])+'</div><div class="big">'+fmt(total)+'"</div></div></div>'+
+      '<div class="bars">'+bars+'</div><div class="periods" style="margin-top:12px">'+periods+'</div>'+
+      '<div class="note">NWS Billings forecast, updated '+esc(upd)+' Mountain.</div>';
+    return keys;
+  }catch(e){
+    el.innerHTML='<h3>'+esc(title)+'</h3><div class="err">Could not load the NWS forecast ('+esc(e.message)+'). Use the NWS links at the bottom.</div>';
+    return [];
+  }
+}
+
+function snotelCard(elId,title,rows){
+  const el=$(elId);
+  const have=rows.filter(r=>r.depth!=null);
+  if(!have.length){el.innerHTML='<h3>'+esc(title)+'</h3><div class="err">The station returned no snow depth for this period.</div>';return}
+  const last=have[have.length-1];
+  const back=n=>{const i=have.length-1-n;return i>=0?last.depth-have[i].depth:null};
+  const sign=v=>v==null?'–':(v>0?'+':'')+fmt(v,0)+'"';
+  const body=rows.slice().reverse().map((r,i,a)=>{const prev=a[i+1];const ch=prev&&r.depth!=null&&prev.depth!=null?r.depth-prev.depth:null;return '<tr><td>'+dayLab(r.date)+'</td><td>'+fmt(r.depth,0)+'</td><td>'+sign(ch)+'</td><td>'+fmt(r.swe)+'</td></tr>'}).join('');
+  el.innerHTML='<h3>'+esc(title)+'</h3><div class="stats">'+
+    '<div class="stat"><div class="lab">Snow depth</div><div class="big">'+fmt(last.depth,0)+'"</div></div>'+
+    '<div class="stat"><div class="lab">Water (SWE)</div><div class="big">'+fmt(last.swe)+'"</div></div>'+
+    '<div class="stat"><div class="lab">Depth change 24 h / 3 d / 7 d</div><div class="big" style="font-size:22px">'+sign(back(1))+' / '+sign(back(3))+' / '+sign(back(7))+'</div></div></div>'+
+    '<table><tr><th>Start of day</th><th>Depth (in)</th><th>Change</th><th>SWE (in)</th></tr>'+body+'</table>'+
+    '<div class="note">Latest reading: '+dayLab(last.date)+'. Provisional NRCS data.</div>';
+}
+
+async function avy(){
+  const el=$('avy');
+  try{
+    const d=await getJSON('https://api.avalanche.org/v2/public/products/map-layer/GNFAC');
+    const z=d.features.find(f=>/cooke/i.test(f.properties.name));
+    if(!z)throw new Error('zone not found');
+    const p=z.properties,ok=/^#[0-9a-f]{3,8}$/i.test(p.color)?p.color:'#888';
+    const link=String(p.link||'').indexOf('https://')===0?p.link:'https://www.mtavalanche.com/forecast/cooke-city';
+    el.className='avy';
+    el.innerHTML='<span class="chip" style="background:'+ok+'">'+esc(p.danger||'no rating')+'</span><div style="flex:1;min-width:220px"><div>'+esc(p.travel_advice||'')+'</div><div class="note">Gallatin National Forest Avalanche Center, today\'s rating. <a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div></div>';
+  }catch(e){
+    el.className='err';el.innerHTML='Could not load the avalanche danger rating ('+esc(e.message)+'). <a href="https://www.mtavalanche.com/forecast/cooke-city" target="_blank" rel="noopener">Open the GNFAC forecast</a>';
+  }
+}
+async function alerts(){
+  try{
+    const a=await getJSON('https://api.weather.gov/alerts/active?point=45.0199,-109.9319');
+    $('alerts').innerHTML=(a.features||[]).map(f=>'<div class="banner alert" style="margin-bottom:8px"><b>'+esc(f.properties.event)+'</b>: '+esc(f.properties.headline||'')+'</div>').join('');
+  }catch(e){$('alerts').innerHTML=''}
+}
+async function nowTemp(){
+  try{
+    const o=await getJSON('https://api.weather.gov/stations/FSHM8/observations/latest');
+    const c=o.properties.temperature.value;if(c==null)return;
+    const t=new Date(o.properties.timestamp).toLocaleString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+    const n=document.querySelector('#sn-480 .note');if(n&&!n.dataset.t){n.dataset.t=1;n.textContent='Air temperature '+Math.round(c*9/5+32)+'°F at '+t+' Mountain. '+n.textContent}
+  }catch(e){}
+}
+function outlooks(){document.querySelectorAll('img[data-o]').forEach(i=>{i.src='https://www.cpc.ncep.noaa.gov/products/predictions/'+i.dataset.o+'?'+new Date().toISOString().slice(0,10)})}
+async function snotel(){
+  const end=new Date(), beg=new Date(Date.now()-14*864e5);
+  const u='https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=480:MT:SNTL,670:MT:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate='+dayKey(beg)+'&endDate='+dayKey(end);
+  const names={'480:MT:SNTL':['sn-480','Fisher Creek SNOTEL, 9,100 ft'],'670:MT:SNTL':['sn-670','Northeast Entrance SNOTEL, 7,350 ft']};
+  try{
+    const data=await getJSON(u);
+    if(!Array.isArray(data)||!data.length)throw new Error('empty response');
+    for(const st of data){
+      const n=names[st.stationTriplet];if(!n)continue;
+      const m={};
+      for(const d of st.data||[]){
+        const code=d.stationElement&&d.stationElement.elementCode;
+        for(const v of d.values||[]){const k=String(v.date).slice(0,10);m[k]=m[k]||{date:k};if(code==='SNWD')m[k].depth=v.value;if(code==='WTEQ')m[k].swe=v.value}
+      }
+      snotelCard(n[0],n[1],Object.values(m).sort((a,b)=>a.date<b.date?-1:1));
+    }
+    $('model').innerHTML='';
+  }catch(e){
+    for(const k in names)$(names[k][0]).innerHTML='<h3>'+esc(names[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>';
+    modelFallback();
+  }
+}
+
+async function modelFallback(){
+  try{
+    const q=(lat,lon)=>getJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=snowfall_sum&past_days=7&forecast_days=1&precipitation_unit=inch&timezone=America%2FDenver');
+    const [t,h]=await Promise.all([q(45.0199,-109.9319),q(45.0624,-109.9449)]);
+    const row=(name,d)=>{const s=d.daily.snowfall_sum;const tot=s.reduce((a,b)=>a+(b||0),0);return '<tr><td>'+esc(name)+' (model point at '+Math.round(d.elevation*3.28084/10)*10+' ft)</td>'+s.map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td><b>'+fmt(tot)+'</b></td></tr>'};
+    $('model').innerHTML='<h3 style="margin-top:14px">Stand-in while SNOTEL is unreachable: weather-model estimate of daily snowfall (inches)</h3><table><tr><th></th>'+t.daily.time.map(k=>'<th>'+dayLab(k)+'</th>').join('')+'<th>Total</th></tr>'+row('Town',t)+row('High country',h)+'</table><div class="note">From Open-Meteo. This is a model estimate, not a measurement, and it usually runs low for mountain terrain.</div>';
+  }catch(e){$('model').innerHTML=''}
+}
+
+async function loadAll(){
+  trip();cams();outlooks();avy();alerts();
+  $('stamp').textContent='Loaded '+new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' your time.';
+  const [keys]=await Promise.all([forecast('fc-town','In town',45.0199,-109.9319),forecast('fc-high','High country near Fisher Creek',45.0624,-109.9449),snotel().then(nowTemp)]);
+  const base='Daily totals add up the NWS gridded snowfall amounts by Mountain-time day. The NWS grid only reaches about 7 days out. ';
+  if(keys.some(inTrip))$('fc-note').textContent=base+'Gold bars fall inside your trip (Jan 15–22).';
+  else $('fc-note').textContent=base+'Your trip (Jan 15–22) is not in range yet; trip days will show as gold bars once they are, starting around Jan 9.';
+}
+$('refresh').addEventListener('click',loadAll);
+loadAll();
+setInterval(()=>{document.querySelectorAll('#nps img').forEach(i=>{i.src=i.src.split('?')[0]+'?'+Date.now()})},5*60*1000);
+setInterval(()=>{forecast('fc-town','In town',45.0199,-109.9319);forecast('fc-high','High country near Fisher Creek',45.0624,-109.9449);snotel().then(nowTemp);avy();alerts()},60*60*1000);
+</script>
+</body>
+</html>
