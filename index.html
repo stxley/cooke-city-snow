@@ -231,33 +231,40 @@ async function nowTemp(){
   }catch(e){}
 }
 function outlooks(){document.querySelectorAll('img[data-o]').forEach(i=>{i.src='https://www.cpc.ncep.noaa.gov/products/predictions/'+i.dataset.o+'?'+new Date().toISOString().slice(0,10)})}
+const SN={'480:MT:SNTL':['sn-480','Fisher Creek SNOTEL, 9,100 ft'],'670:MT:SNTL':['sn-670','Northeast Entrance SNOTEL, 7,350 ft']};
+function snotelRender(data,savedNote){
+  if(!Array.isArray(data)||!data.length)throw new Error('empty response');
+  let n=0;
+  for(const st of data){
+    const nm=SN[st.stationTriplet];if(!nm)continue;
+    const m={};
+    for(const d of st.data||[]){
+      const code=d.stationElement&&d.stationElement.elementCode;
+      for(const v of d.values||[]){const k=String(v.date).slice(0,10);m[k]=m[k]||{date:k};if(code==='SNWD')m[k].depth=v.value;if(code==='WTEQ')m[k].swe=v.value}
+    }
+    snotelCard(nm[0],nm[1],Object.values(m).sort((a,b)=>a.date<b.date?-1:1));n++;
+    if(savedNote)$(nm[0]).insertAdjacentHTML('beforeend','<div class="note">'+esc(savedNote)+'</div>');
+  }
+  if(!n)throw new Error('no stations in response');
+}
 async function snotel(){
   const end=new Date(), beg=new Date(Date.now()-14*864e5);
   const u='https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=480:MT:SNTL,670:MT:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate='+dayKey(beg)+'&endDate='+dayKey(end);
-  const names={'480:MT:SNTL':['sn-480','Fisher Creek SNOTEL, 9,100 ft'],'670:MT:SNTL':['sn-670','Northeast Entrance SNOTEL, 7,350 ft']};
   try{
-    const data=await getJSON(u,12000);
-    if(!Array.isArray(data)||!data.length)throw new Error('empty response');
-    for(const st of data){
-      const n=names[st.stationTriplet];if(!n)continue;
-      const m={};
-      for(const d of st.data||[]){
-        const code=d.stationElement&&d.stationElement.elementCode;
-        for(const v of d.values||[]){const k=String(v.date).slice(0,10);m[k]=m[k]||{date:k};if(code==='SNWD')m[k].depth=v.value;if(code==='WTEQ')m[k].swe=v.value}
-      }
-      const rows=Object.values(m).sort((a,b)=>a.date<b.date?-1:1);
-      snotelCard(n[0],n[1],rows);
-      try{localStorage.setItem('sn:'+st.stationTriplet,JSON.stringify(rows))}catch(e){}
-    }
+    snotelRender(await getJSON(u,12000));
     $('model').innerHTML='';
   }catch(e){
-    for(const k in names){let c=null;try{c=JSON.parse(localStorage.getItem('sn:'+k))}catch(x){}
-      if(c&&c.length){snotelCard(names[k][0],names[k][1],c);$(names[k][0]).insertAdjacentHTML('beforeend','<div class="err">The NRCS server is not answering right now, so this is the last reading this device loaded.</div>');continue}
-      $(names[k][0]).innerHTML='<h3>'+esc(names[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>'}
-    modelFallback();
+    try{
+      const c=await getJSON('https://raw.githubusercontent.com/stxley/cooke-city-snow/main/data/snotel.json?'+Math.floor(Date.now()/3e5));
+      const when=new Date(c.fetched).toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      snotelRender(c.data,'The NRCS server is not answering right now. Showing the copy this site saved '+when+' Mountain; it re-checks every hour.');
+      $('model').innerHTML='';
+    }catch(e2){
+      for(const k in SN)$(SN[k][0]).innerHTML='<h3>'+esc(SN[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>';
+      modelFallback();
+    }
   }
 }
-
 async function modelFallback(){
   try{
     const q=(lat,lon)=>getJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=snowfall_sum&past_days=7&forecast_days=1&precipitation_unit=inch&timezone=America%2FDenver');
