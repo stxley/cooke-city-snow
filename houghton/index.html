@@ -182,7 +182,7 @@ async function forecast(elId,title,lat,lon){
       const k=dayKey(new Date(v.validTime.split('/')[0]));
       byDay[k]=(byDay[k]||0)+(v.value||0)/25.4;
     }
-    const keys=Object.keys(byDay).sort();
+    const today=dayKey(new Date());const keys=Object.keys(byDay).sort().filter(k=>k>=today);if(!keys.length)throw new Error('no snow amounts issued yet');
     const total=keys.reduce((s,k)=>s+byDay[k],0);
     const max=Math.max(1,...keys.map(k=>byDay[k]));
     const bars=keys.map(k=>'<div class="bar'+(inTrip(k)?' trip-day':'')+'"><b>'+fmt(byDay[k])+'"</b><i style="height:'+(byDay[k]/max*75)+'%"></i><span>'+dayLab(k)+'</span></div>').join('');
