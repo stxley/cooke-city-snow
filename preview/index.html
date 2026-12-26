@@ -31,27 +31,25 @@ html,body{overflow-x:clip}
 .err{color:var(--bad);font-size:14px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* hero scene */
-.hero{position:relative;min-height:min(78vh,640px);overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 48%,var(--sky3) 100%);transition:background 1.2s}
-.land{position:absolute;inset:0;width:100%;height:100%}
-.land .stars{fill:#fff;opacity:var(--stars);transition:opacity 1.2s}
-.land .far{fill:var(--far)}.land .peak{fill:var(--peak)}.land .cap{fill:var(--cap)}.land .mid{fill:var(--mid)}.land .near{fill:var(--near)}
-.land .tree1{fill:var(--tree1)}.land .tree2{fill:var(--tree2)}.land .snow{fill:var(--ground)}
-.land .town{fill:#0a131d}.land .lights{fill:#ffd98a;opacity:var(--glow);transition:opacity 1.2s}
-.land .band{fill:transparent;opacity:.4;transition:fill .6s}
+/* hero: real photo of Pilot and Index Peaks, graded by the sun's height in Cooke City */
+.hero{position:relative;min-height:min(86vh,760px);overflow:hidden;background:#0d1b24;display:flex;flex-direction:column;justify-content:flex-end}
+.photo{position:absolute;inset:0;background:url(hero.jpg) 50% 30%/cover no-repeat;filter:saturate(var(--sat,.8)) brightness(var(--bri,1));transition:filter 1.2s}
+.grade{position:absolute;inset:0;background:var(--grade,transparent);mix-blend-mode:multiply;transition:background 1.2s}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,36,.28) 0%,rgba(13,27,36,0) 26%,rgba(13,27,36,.1) 52%,rgba(13,27,36,.86) 84%,#0d1b24 100%)}
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.herotext{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 20px 0}
-.herotext h1{font-size:clamp(44px,9vw,92px);letter-spacing:-.01em;text-shadow:0 2px 18px rgba(4,10,20,.55)}
+.herotext{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 30px}
+.herotext h1{font-size:clamp(52px,10vw,112px);letter-spacing:-.015em;line-height:.95;text-shadow:0 2px 24px rgba(4,10,20,.6)}
 .herotext .tag{font-size:clamp(17px,2.4vw,22px);margin-top:2px;text-shadow:0 1px 10px rgba(4,10,20,.7)}
 .glance{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:16px}
 .glance div{background:rgba(9,20,30,.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
 .glance b{font-weight:600;color:#fff}
-.legend{position:absolute;z-index:2;right:16px;bottom:16px;background:rgba(9,20,30,.72);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:13.5px;max-width:250px}
+.legend{position:absolute;z-index:2;right:16px;top:16px;background:rgba(9,20,30,.72);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:13.5px;max-width:250px}
 .legend p{margin:0 0 6px;font-weight:600}
 .legend .row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:4px}
 .legend .sw{display:inline-block;min-width:104px;text-align:center;border-radius:4px;padding:1px 8px;font-weight:600;background:#5b6b78;color:#fff}
-.motion{position:absolute;z-index:2;left:16px;bottom:16px;background:rgba(9,20,30,.72);color:var(--snowfield);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
-@media(max-width:640px){.hero{min-height:560px}.legend{left:12px;right:12px;bottom:56px;max-width:none}.motion{bottom:12px;left:12px}}
+.motion{position:absolute;z-index:2;left:16px;top:16px;background:rgba(9,20,30,.72);color:var(--snowfield);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.credit{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:0 20px 10px;font-size:12px;color:rgba(238,244,247,.7)}
+@media(max-width:640px){.hero{min-height:640px}.photo{background-image:url(hero-sm.jpg);background-position:42% 20%}.legend{position:relative;top:auto;right:auto;margin:0 12px 14px;max-width:none;order:3}.herotext{padding-bottom:16px}.motion{top:12px;left:12px}}
 
 /* sticky nav */
 nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,27,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -114,22 +112,7 @@ ul.links li{margin:4px 0}
 </head>
 <body>
 <header class="hero" id="top">
-  <svg class="land" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><clipPath id="peakclip"><path d="M430 420L520 372L575 318L612 262L640 228L662 150L676 112L684 96L694 118L706 168L724 214L748 246L776 232L802 196L824 170L846 158L862 166L874 150L892 160L908 196L936 244L972 292L1020 344L1090 392L1160 420Z"/></clipPath></defs>
-<g class="stars"><circle cx="389" cy="39" r="0.8"/><circle cx="87" cy="139" r="1.0"/><circle cx="699" cy="237" r="1.0"/><circle cx="45" cy="113" r="0.8"/><circle cx="289" cy="143" r="0.8"/><circle cx="992" cy="32" r="1.0"/><circle cx="757" cy="152" r="0.8"/><circle cx="693" cy="103" r="1.0"/><circle cx="56" cy="223" r="1.0"/><circle cx="503" cy="141" r="1.0"/><circle cx="672" cy="177" r="0.8"/><circle cx="698" cy="166" r="1.0"/><circle cx="117" cy="185" r="0.8"/><circle cx="743" cy="129" r="1.4"/><circle cx="933" cy="121" r="1.4"/><circle cx="434" cy="65" r="1.0"/><circle cx="839" cy="63" r="1.0"/><circle cx="630" cy="228" r="1.4"/><circle cx="346" cy="255" r="0.8"/><circle cx="614" cy="43" r="1.0"/><circle cx="182" cy="127" r="0.8"/><circle cx="1154" cy="20" r="1.0"/><circle cx="408" cy="91" r="1.4"/><circle cx="696" cy="119" r="0.8"/><circle cx="1134" cy="123" r="0.8"/><circle cx="73" cy="182" r="1.4"/><circle cx="342" cy="100" r="1.0"/><circle cx="27" cy="120" r="1.0"/><circle cx="733" cy="128" r="1.0"/><circle cx="922" cy="34" r="1.0"/><circle cx="477" cy="238" r="1.4"/><circle cx="97" cy="117" r="1.0"/><circle cx="1060" cy="213" r="1.0"/><circle cx="848" cy="256" r="1.4"/><circle cx="1149" cy="39" r="1.0"/><circle cx="182" cy="171" r="0.8"/><circle cx="582" cy="153" r="1.0"/><circle cx="338" cy="38" r="1.0"/><circle cx="732" cy="83" r="1.0"/><circle cx="829" cy="134" r="0.8"/><circle cx="548" cy="226" r="1.4"/><circle cx="478" cy="102" r="1.4"/><circle cx="761" cy="16" r="0.8"/><circle cx="1182" cy="115" r="0.8"/><circle cx="408" cy="14" r="0.8"/><circle cx="680" cy="140" r="1.0"/><circle cx="736" cy="18" r="1.0"/><circle cx="737" cy="39" r="1.0"/><circle cx="1147" cy="157" r="1.4"/><circle cx="147" cy="221" r="1.4"/><circle cx="576" cy="81" r="1.0"/><circle cx="123" cy="89" r="1.0"/><circle cx="574" cy="180" r="0.8"/><circle cx="246" cy="248" r="1.0"/><circle cx="176" cy="141" r="0.8"/><circle cx="910" cy="78" r="0.8"/><circle cx="835" cy="68" r="1.0"/><circle cx="1090" cy="92" r="1.0"/><circle cx="639" cy="203" r="1.0"/><circle cx="764" cy="159" r="1.0"/><circle cx="967" cy="213" r="1.0"/><circle cx="240" cy="128" r="0.8"/><circle cx="1188" cy="205" r="1.4"/><circle cx="311" cy="180" r="1.0"/><circle cx="537" cy="244" r="1.0"/><circle cx="1146" cy="95" r="1.0"/><circle cx="123" cy="122" r="1.0"/><circle cx="245" cy="162" r="0.8"/><circle cx="575" cy="170" r="0.8"/><circle cx="1002" cy="31" r="1.4"/></g>
-<path class="far" d="M0 360L70 318L150 344L230 290L300 322L380 276L450 318L520 300L600 330L700 300L790 322L880 280L960 316L1050 284L1130 318L1200 296L1200 520L0 520Z"/>
-<path class="peak" d="M430 420L520 372L575 318L612 262L640 228L662 150L676 112L684 96L694 118L706 168L724 214L748 246L776 232L802 196L824 170L846 158L862 166L874 150L892 160L908 196L936 244L972 292L1020 344L1090 392L1160 420Z"/>
-<g clip-path="url(#peakclip)"><rect id="band-upper" class="band" x="400" y="80" width="800" height="150"/><rect id="band-middle" class="band" x="400" y="230" width="800" height="80"/><rect id="band-lower" class="band" x="400" y="310" width="800" height="115"/></g>
-<path class="cap" d="M662 150L676 112L684 96L694 118L706 168L696 158L688 172L680 150L670 170Z"/>
-<path class="cap" d="M802 196L824 170L846 158L862 166L874 150L892 160L908 196L894 186L880 200L866 184L850 198L836 182L820 200Z"/>
-<path class="mid" d="M0 420L90 384L190 404L300 372L420 408L540 386L660 410L800 388L930 412L1060 384L1200 404L1200 520L0 520Z"/>
-<path class="tree2" d="M-16 420L-3 384L10 420ZM8 419L18 392L28 419ZM17 420L28 388L40 420ZM34 421L48 382L62 421ZM57 415L73 372L88 415ZM64 416L82 367L99 416ZM87 415L103 372L119 415ZM100 415L115 374L130 415ZM117 408L135 360L152 408ZM136 413L154 364L172 413ZM161 414L174 377L187 414ZM174 409L192 359L210 409ZM200 406L210 376L221 406ZM206 413L219 375L233 413ZM227 407L242 368L256 407ZM241 407L256 366L271 407ZM260 411L275 368L291 411ZM278 411L297 359L315 411ZM293 405L311 357L328 405ZM317 412L331 371L346 412ZM328 406L345 359L363 406ZM351 407L361 379L371 407ZM371 413L381 385L392 413ZM387 409L398 379L409 409ZM391 412L409 364L426 412ZM413 412L423 385L433 412ZM431 411L448 362L466 411ZM450 413L469 361L487 413ZM463 410L478 368L493 410ZM478 412L492 375L505 412ZM506 413L516 386L525 413ZM518 415L536 364L554 415ZM540 417L553 379L567 417ZM551 420L566 378L581 420ZM565 420L584 370L602 420ZM584 420L600 375L616 420ZM595 420L614 368L633 420ZM625 423L635 396L644 423ZM641 424L650 397L660 424ZM660 425L670 398L680 425ZM672 425L687 381L703 425ZM685 427L701 382L717 427ZM699 422L714 379L730 422ZM729 425L743 387L756 425ZM743 426L755 390L768 426ZM754 426L769 385L784 426ZM770 427L786 381L803 427ZM784 428L800 383L816 428ZM804 426L821 379L837 426ZM823 425L837 388L850 425ZM847 425L860 390L872 425ZM859 430L872 393L886 430ZM883 425L896 390L908 425ZM897 430L910 392L924 430ZM908 423L922 384L937 423ZM922 428L939 380L956 428ZM939 423L956 376L973 423ZM966 427L979 392L991 427ZM973 422L990 375L1007 422ZM995 421L1009 385L1022 421ZM1010 421L1028 371L1046 421ZM1023 417L1042 366L1060 417ZM1054 423L1067 386L1081 423ZM1074 422L1085 390L1097 422ZM1085 420L1100 377L1116 420ZM1102 415L1115 380L1127 415ZM1113 412L1128 371L1143 412ZM1136 417L1146 390L1156 417ZM1153 415L1171 365L1189 415ZM1173 416L1188 375L1202 416Z"/>
-<path class="near" d="M0 452L160 436L340 448L520 432L700 446L900 434L1060 446L1200 438L1200 520L0 520Z"/>
-<path class="tree1" d="M-17 457L-0 411L16 457ZM8 454L30 391L53 454ZM34 453L57 389L80 453ZM59 452L80 395L100 452ZM81 454L107 383L133 454ZM110 452L126 407L142 452ZM133 457L157 391L180 457ZM160 451L186 379L212 451ZM179 450L204 380L229 450ZM222 450L237 407L253 450ZM239 448L258 396L277 448ZM262 448L291 369L319 448ZM297 446L318 390L338 446ZM318 446L339 387L360 446ZM346 447L370 381L394 447ZM358 451L387 371L415 451ZM398 447L414 403L430 447ZM428 447L444 404L460 447ZM448 455L470 397L491 455ZM479 453L494 409L510 453ZM499 451L523 384L547 451ZM530 451L553 386L577 451ZM557 452L575 400L594 452ZM590 460L606 415L622 460ZM610 460L629 410L647 460ZM633 454L654 398L674 454ZM654 459L680 385L707 459ZM671 458L699 380L727 458ZM711 460L731 402L752 460ZM748 461L762 421L777 461ZM765 460L786 401L807 460ZM786 461L805 407L825 461ZM814 463L830 418L846 463ZM838 458L864 384L891 458ZM865 462L891 391L916 462ZM889 464L910 405L931 464ZM915 465L936 408L957 465ZM943 464L964 408L984 464ZM966 458L993 381L1021 458ZM985 456L1014 374L1044 456ZM1010 463L1040 380L1070 463ZM1055 454L1071 412L1086 454ZM1068 457L1092 390L1116 457ZM1111 455L1127 409L1144 455ZM1133 453L1149 409L1164 453ZM1159 456L1175 413L1190 456Z"/>
-<path class="snow" d="M0 478L200 468L420 476L640 466L860 476L1040 468L1200 474L1200 520L0 520Z"/>
-<g class="town"><rect x="468" y="446" width="54" height="26"/><path d="M462 446L495 428L528 446Z"/><rect x="536" y="452" width="40" height="20"/><path d="M531 452L556 438L581 452Z"/><rect x="592" y="442" width="70" height="30"/><path d="M586 442L627 420L668 442Z"/><rect x="678" y="454" width="36" height="18"/><path d="M673 454L696 441L719 454Z"/></g>
-<g class="lights"><rect x="478" y="454" width="8" height="8"/><rect x="500" y="454" width="8" height="8"/><rect x="546" y="458" width="7" height="7"/><rect x="604" y="452" width="9" height="9"/><rect x="624" y="452" width="9" height="9"/><rect x="644" y="452" width="9" height="9"/><rect x="688" y="459" width="7" height="7"/></g>
-</svg>
+  <div class="photo" role="img" aria-label="Pilot and Index Peaks above the forest near Cooke City"></div><div class="grade"></div><div class="scrim"></div>
   <canvas id="flakes"></canvas>
   <div class="herotext">
     <h1>Cooke City</h1>
@@ -141,12 +124,13 @@ ul.links li{margin:4px 0}
     </div>
   </div>
   <div class="legend" id="legend">
-    <p>Avalanche danger, painted on the peaks</p>
+    <p>Avalanche danger</p>
     <div class="row"><span>Above 10,000 ft</span><span class="sw" id="sw-upper">loading</span></div>
     <div class="row"><span>9,000 to 10,000 ft</span><span class="sw" id="sw-middle">loading</span></div>
     <div class="row"><span>Below 9,000 ft</span><span class="sw" id="sw-lower">loading</span></div>
   </div>
   <button class="motion" id="motion" type="button">Pause snowfall</button>
+  <div class="credit">Pilot and Index Peaks, the skyline above Cooke City. Photo: National Park Service / Jacob W. Frank.</div>
 </header>
 
 <nav class="jump" aria-label="Sections"><div class="in">
@@ -239,15 +223,13 @@ window.scene=(function(){
     const gmst=(18.697374558+24.06570982441908*n)%24,lst=(gmst*15+LON)*rad,H=lst-ra;
     return Math.asin(Math.sin(LAT*rad)*Math.sin(dec)+Math.cos(LAT*rad)*Math.cos(dec)*Math.cos(H))/rad;
   }
-  const P={
-    night:{sky1:'#060d1f',sky2:'#101c3c',sky3:'#22305a',far:'#1b2742',peak:'#182238',cap:'#93a4c4',mid:'#101a2b',near:'#0b1420',tree1:'#050b12',tree2:'#0a121d',ground:'#8fa0bd',stars:1,glow:1},
-    twilight:{sky1:'#1d2a5c',sky2:'#7a5c8f',sky3:'#f2a08f',far:'#4a4a78',peak:'#33375e',cap:'#f6c6c0',mid:'#232a47',near:'#161d33',tree1:'#0a0f1c',tree2:'#11182b',ground:'#c9b6c8',stars:.35,glow:.9},
-    day:{sky1:'#3f86c9',sky2:'#86bde6',sky3:'#d6ebf7',far:'#7f9cbd',peak:'#54708f',cap:'#ffffff',mid:'#2f4a5f',near:'#1e3443',tree1:'#0e2029',tree2:'#16303b',ground:'#f2f7fa',stars:0,glow:0}};
-  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
   function sky(){
-    const alt=sunAlt(Date.now());let a,b,t;
-    if(alt<=-8){a=b=P.night;t=0}else if(alt<0){a=P.night;b=P.twilight;t=(alt+8)/8}else if(alt<8){a=P.twilight;b=P.day;t=alt/8}else{a=b=P.day;t=0}
-    for(const k in a)root.setProperty('--'+k,typeof a[k]==='number'?String(a[k]+(b[k]-a[k])*t):mix(a[k],b[k],t));
+    const alt=sunAlt(Date.now()),c=(a,b,x)=>a+(b-a)*Math.max(0,Math.min(1,x));
+    // night below -8 degrees, twilight to +8, full day above
+    const n=Math.max(0,Math.min(1,(-alt+2)/10)),tw=Math.max(0,1-Math.abs(alt)/9);
+    const r=Math.round(c(255,70,n)+tw*40*(1-n)),g=Math.round(c(255,96,n)-tw*30*(1-n)),bl=Math.round(c(255,168,n)-tw*10*(1-n));
+    root.setProperty('--grade','rgb('+Math.min(255,r)+','+Math.max(0,g)+','+Math.max(0,bl)+')');
+    root.setProperty('--sat',String(c(.9,.6,n)));root.setProperty('--bri',String(c(1,.95,n)));
   }
   const cv=document.getElementById('flakes'),cx=cv.getContext('2d');let flakes=[],want=0,raf=0;
   let on=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -268,8 +250,8 @@ window.scene=(function(){
   return {
     setSnow(inches){want=inches>0.05?Math.round(Math.min(260,40+inches*45)):0;document.getElementById('g-snow').innerHTML=inches>0.05?'Today\'s snow in town: <b>'+inches.toFixed(1)+' in</b>':'Today\'s snow in town: <b>none forecast</b>';label();run()},
     setDepth(d){document.getElementById('g-depth').innerHTML='Fisher Creek, 9,100 ft: <b>'+Math.round(d)+' in</b> on the ground'},
-    setDanger(cur,stale){for(const k of ['upper','middle','lower']){const l=LV[cur&&cur[k]],sw=document.getElementById('sw-'+k),bd=document.getElementById('band-'+k);sw.textContent=l?l[0]:'No rating';sw.style.background=l?l[1]:'#5b6b78';sw.style.color=l?l[2]:'#fff';bd.style.fill=l?l[1]:'transparent'}
-      document.querySelector('#legend p').textContent=stale?'Avalanche danger, latest posted forecast':'Avalanche danger today, painted on the peaks'}
+    setDanger(cur,stale){for(const k of ['upper','middle','lower']){const l=LV[cur&&cur[k]],sw=document.getElementById('sw-'+k);sw.textContent=l?l[0]:'No rating';sw.style.background=l?l[1]:'#5b6b78';sw.style.color=l?l[2]:'#fff'}
+      document.querySelector('#legend p').textContent=stale?'Avalanche danger, latest posted forecast':'Avalanche danger today'}
   };
 })();
 function stake(d){
