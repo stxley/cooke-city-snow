@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooke City snow and cams</title>
+<meta name="description" content="Live Cooke City, Montana webcams, avalanche danger, measured snow depth and the 7-day snow forecast for town and the high country.">
+<meta property="og:title" content="Cooke City snow and cams">
+<meta property="og:description" content="Live webcams, avalanche danger, snow depth and the 7-day snow forecast for Cooke City, Montana.">
+<meta name="theme-color" content="#0d1b24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Cooke City: night spruce base, glacier slate panels, snowfield text, ice blue data, alpenglow rose accent, larch gold for trip days */
+:root{--spruce:#0d1b24;--slate:#172a36;--slate2:#203847;--line:#2c4756;--snowfield:#eef4f7;--mute:#9db3c0;--ice:#8fd3ff;--rose:#f29aa6;--larch:#f3c64b;--bad:#ff9b8a;
+  --sky1:#0b1730;--sky2:#1c2f55;--sky3:#3a4a78;--far:#2a3b5c;--peak:#22314d;--cap:#c9d6ea;--mid:#16263a;--near:#0f1d2c;--tree1:#081019;--tree2:#0e1a27;--ground:#b9c8dc;--stars:1;--glow:1;
+  --disp:"Zilla Slab",Rockwell,Georgia,serif;--body:Barlow,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--spruce);color:var(--snowfield);font:16px/1.5 var(--body)}
+a{color:var(--ice)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;line-height:1.15}
+h2{font-size:26px;margin-bottom:14px}
+h3{font-size:18px;margin-bottom:8px;font-weight:600}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--larch);outline-offset:2px}
+.sub,.note{color:var(--mute);font-size:14px;font-family:var(--body);font-weight:400}
+html,body{overflow-x:clip}
+.note{margin-top:10px}
+.err{color:var(--bad);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero scene */
+.hero{position:relative;min-height:min(78vh,640px);overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 48%,var(--sky3) 100%);transition:background 1.2s}
+.land{position:absolute;inset:0;width:100%;height:100%}
+.land .stars{fill:#fff;opacity:var(--stars);transition:opacity 1.2s}
+.land .far{fill:var(--far)}.land .peak{fill:var(--peak)}.land .cap{fill:var(--cap)}.land .mid{fill:var(--mid)}.land .near{fill:var(--near)}
+.land .tree1{fill:var(--tree1)}.land .tree2{fill:var(--tree2)}.land .snow{fill:var(--ground)}
+.land .town{fill:#0a131d}.land .lights{fill:#ffd98a;opacity:var(--glow);transition:opacity 1.2s}
+.land .band{fill:transparent;opacity:.4;transition:fill .6s}
+#flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.herotext{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 20px 0}
+.herotext h1{font-size:clamp(44px,9vw,92px);letter-spacing:-.01em;text-shadow:0 2px 18px rgba(4,10,20,.55)}
+.herotext .tag{font-size:clamp(17px,2.4vw,22px);margin-top:2px;text-shadow:0 1px 10px rgba(4,10,20,.7)}
+.glance{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:16px}
+.glance div{background:rgba(9,20,30,.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
+.glance b{font-weight:600;color:#fff}
+.legend{position:absolute;z-index:2;right:16px;bottom:16px;background:rgba(9,20,30,.72);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:13.5px;max-width:250px}
+.legend p{margin:0 0 6px;font-weight:600}
+.legend .row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:4px}
+.legend .sw{display:inline-block;min-width:104px;text-align:center;border-radius:4px;padding:1px 8px;font-weight:600;background:#5b6b78;color:#fff}
+.motion{position:absolute;z-index:2;left:16px;bottom:16px;background:rgba(9,20,30,.72);color:var(--snowfield);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+@media(max-width:640px){.hero{min-height:560px}.legend{left:12px;right:12px;bottom:56px;max-width:none}.motion{bottom:12px;left:12px}}
+
+/* sticky nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,27,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.jump .in{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;align-items:center}
+nav.jump a{color:var(--snowfield);text-decoration:none;padding:13px 12px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+nav.jump a:hover{border-bottom-color:var(--ice)}
+nav.jump button{margin-left:auto;background:var(--ice);color:#06202f;border:0;border-radius:6px;padding:7px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+
+main{max-width:1180px;margin:0 auto;padding:8px 20px 60px}
+main>section{padding:34px 0 30px;border-top:1px solid var(--line)}
+main>section:first-of-type{border-top:0}
+.banner{border-radius:8px;padding:10px 14px;font-size:14.5px;border:1px solid var(--line);background:var(--slate)}
+.banner.alert{border-color:var(--bad);color:var(--bad);margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.camgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.panel,.grid2>[id^="fc-"],.grid2>[id^="sn-"]{background:var(--slate);border-radius:10px;padding:16px}
+
+/* cameras */
+.cam{position:relative;background:#000;border-radius:8px;overflow:hidden}
+.cam iframe,.cam img{display:block;width:100%;aspect-ratio:16/9;border:0;object-fit:cover;background:#000}
+.cam .cap{padding:8px 10px;background:var(--slate);font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+.expand{position:absolute;top:8px;right:8px;z-index:3;width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(9,20,30,.7);color:#fff;font-size:19px;line-height:1;cursor:pointer}
+.cam.full{position:fixed;inset:0;z-index:60;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#000}
+.cam.full iframe,.cam.full img{aspect-ratio:auto;height:auto;max-height:calc(100vh - 110px);flex:1;object-fit:contain}
+.cam.full .expand{display:none}
+#lb{display:none;position:fixed;z-index:70;left:0;right:0;bottom:0;padding:10px;gap:10px;justify-content:center;background:rgba(0,0,0,.6)}
+body.lb #lb{display:flex}body.lb{overflow:hidden}
+#lb button{min-width:74px;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:#132534;color:#fff;cursor:pointer;font-weight:600}
+
+/* forecast */
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 10px}
+.lab{color:var(--mute);font-size:13.5px}
+.big{font-family:var(--disp);font-size:34px;font-weight:700;color:var(--ice);line-height:1.1}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12.5px;min-width:0;background:none;border:0;color:inherit;padding:0 0 4px;cursor:pointer;border-radius:6px}
+.bar i{display:block;width:100%;background:var(--ice);border-radius:3px 3px 0 0;min-height:2px;opacity:.75}
+.bar.trip-day i{background:var(--larch)}
+.bar span{color:var(--mute);white-space:nowrap;margin-top:3px}
+.bar.on{background:var(--slate2)}.bar.on i{opacity:1}.bar.on span{color:var(--snowfield);font-weight:600}
+.daytext{margin-top:12px;font-size:14.5px;min-height:60px;border-left:3px solid var(--ice);padding-left:12px}
+.daytext p{margin:0 0 8px}.daytext b{color:var(--larch);font-weight:600}
+
+/* measured snow */
+.stakerow{display:flex;gap:16px;align-items:flex-start}
+.stake{flex:none}
+.stake .pole{fill:#0b1620;stroke:var(--line)}.stake .fill{fill:var(--snowfield)}.stake text{fill:var(--mute);font:11px var(--body)}.stake line{stroke:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500}
+details.tbl summary{cursor:pointer;color:var(--ice);font-size:14px;margin:6px 0}
+
+.outlook{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.outlook img{width:100%;border-radius:6px;background:#fff;display:block}
+ul.links{margin:0;padding-left:18px;columns:2 300px}
+ul.links li{margin:4px 0}
+@media(max-width:600px){main{padding:4px 12px 40px}main>section{padding:26px 0 22px}.bars{gap:3px;height:165px}.bar{font-size:10.5px}.bar span{white-space:normal;text-align:center;line-height:1.15}.camgrid{grid-template-columns:1fr}h2{font-size:23px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <svg class="land" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><clipPath id="peakclip"><path d="M430 420L520 372L575 318L612 262L640 228L662 150L676 112L684 96L694 118L706 168L724 214L748 246L776 232L802 196L824 170L846 158L862 166L874 150L892 160L908 196L936 244L972 292L1020 344L1090 392L1160 420Z"/></clipPath></defs>
+<g class="stars"><circle cx="389" cy="39" r="0.8"/><circle cx="87" cy="139" r="1.0"/><circle cx="699" cy="237" r="1.0"/><circle cx="45" cy="113" r="0.8"/><circle cx="289" cy="143" r="0.8"/><circle cx="992" cy="32" r="1.0"/><circle cx="757" cy="152" r="0.8"/><circle cx="693" cy="103" r="1.0"/><circle cx="56" cy="223" r="1.0"/><circle cx="503" cy="141" r="1.0"/><circle cx="672" cy="177" r="0.8"/><circle cx="698" cy="166" r="1.0"/><circle cx="117" cy="185" r="0.8"/><circle cx="743" cy="129" r="1.4"/><circle cx="933" cy="121" r="1.4"/><circle cx="434" cy="65" r="1.0"/><circle cx="839" cy="63" r="1.0"/><circle cx="630" cy="228" r="1.4"/><circle cx="346" cy="255" r="0.8"/><circle cx="614" cy="43" r="1.0"/><circle cx="182" cy="127" r="0.8"/><circle cx="1154" cy="20" r="1.0"/><circle cx="408" cy="91" r="1.4"/><circle cx="696" cy="119" r="0.8"/><circle cx="1134" cy="123" r="0.8"/><circle cx="73" cy="182" r="1.4"/><circle cx="342" cy="100" r="1.0"/><circle cx="27" cy="120" r="1.0"/><circle cx="733" cy="128" r="1.0"/><circle cx="922" cy="34" r="1.0"/><circle cx="477" cy="238" r="1.4"/><circle cx="97" cy="117" r="1.0"/><circle cx="1060" cy="213" r="1.0"/><circle cx="848" cy="256" r="1.4"/><circle cx="1149" cy="39" r="1.0"/><circle cx="182" cy="171" r="0.8"/><circle cx="582" cy="153" r="1.0"/><circle cx="338" cy="38" r="1.0"/><circle cx="732" cy="83" r="1.0"/><circle cx="829" cy="134" r="0.8"/><circle cx="548" cy="226" r="1.4"/><circle cx="478" cy="102" r="1.4"/><circle cx="761" cy="16" r="0.8"/><circle cx="1182" cy="115" r="0.8"/><circle cx="408" cy="14" r="0.8"/><circle cx="680" cy="140" r="1.0"/><circle cx="736" cy="18" r="1.0"/><circle cx="737" cy="39" r="1.0"/><circle cx="1147" cy="157" r="1.4"/><circle cx="147" cy="221" r="1.4"/><circle cx="576" cy="81" r="1.0"/><circle cx="123" cy="89" r="1.0"/><circle cx="574" cy="180" r="0.8"/><circle cx="246" cy="248" r="1.0"/><circle cx="176" cy="141" r="0.8"/><circle cx="910" cy="78" r="0.8"/><circle cx="835" cy="68" r="1.0"/><circle cx="1090" cy="92" r="1.0"/><circle cx="639" cy="203" r="1.0"/><circle cx="764" cy="159" r="1.0"/><circle cx="967" cy="213" r="1.0"/><circle cx="240" cy="128" r="0.8"/><circle cx="1188" cy="205" r="1.4"/><circle cx="311" cy="180" r="1.0"/><circle cx="537" cy="244" r="1.0"/><circle cx="1146" cy="95" r="1.0"/><circle cx="123" cy="122" r="1.0"/><circle cx="245" cy="162" r="0.8"/><circle cx="575" cy="170" r="0.8"/><circle cx="1002" cy="31" r="1.4"/></g>
+<path class="far" d="M0 360L70 318L150 344L230 290L300 322L380 276L450 318L520 300L600 330L700 300L790 322L880 280L960 316L1050 284L1130 318L1200 296L1200 520L0 520Z"/>
+<path class="peak" d="M430 420L520 372L575 318L612 262L640 228L662 150L676 112L684 96L694 118L706 168L724 214L748 246L776 232L802 196L824 170L846 158L862 166L874 150L892 160L908 196L936 244L972 292L1020 344L1090 392L1160 420Z"/>
+<g clip-path="url(#peakclip)"><rect id="band-upper" class="band" x="400" y="80" width="800" height="150"/><rect id="band-middle" class="band" x="400" y="230" width="800" height="80"/><rect id="band-lower" class="band" x="400" y="310" width="800" height="115"/></g>
+<path class="cap" d="M662 150L676 112L684 96L694 118L706 168L696 158L688 172L680 150L670 170Z"/>
+<path class="cap" d="M802 196L824 170L846 158L862 166L874 150L892 160L908 196L894 186L880 200L866 184L850 198L836 182L820 200Z"/>
+<path class="mid" d="M0 420L90 384L190 404L300 372L420 408L540 386L660 410L800 388L930 412L1060 384L1200 404L1200 520L0 520Z"/>
+<path class="tree2" d="M-16 420L-3 384L10 420ZM8 419L18 392L28 419ZM17 420L28 388L40 420ZM34 421L48 382L62 421ZM57 415L73 372L88 415ZM64 416L82 367L99 416ZM87 415L103 372L119 415ZM100 415L115 374L130 415ZM117 408L135 360L152 408ZM136 413L154 364L172 413ZM161 414L174 377L187 414ZM174 409L192 359L210 409ZM200 406L210 376L221 406ZM206 413L219 375L233 413ZM227 407L242 368L256 407ZM241 407L256 366L271 407ZM260 411L275 368L291 411ZM278 411L297 359L315 411ZM293 405L311 357L328 405ZM317 412L331 371L346 412ZM328 406L345 359L363 406ZM351 407L361 379L371 407ZM371 413L381 385L392 413ZM387 409L398 379L409 409ZM391 412L409 364L426 412ZM413 412L423 385L433 412ZM431 411L448 362L466 411ZM450 413L469 361L487 413ZM463 410L478 368L493 410ZM478 412L492 375L505 412ZM506 413L516 386L525 413ZM518 415L536 364L554 415ZM540 417L553 379L567 417ZM551 420L566 378L581 420ZM565 420L584 370L602 420ZM584 420L600 375L616 420ZM595 420L614 368L633 420ZM625 423L635 396L644 423ZM641 424L650 397L660 424ZM660 425L670 398L680 425ZM672 425L687 381L703 425ZM685 427L701 382L717 427ZM699 422L714 379L730 422ZM729 425L743 387L756 425ZM743 426L755 390L768 426ZM754 426L769 385L784 426ZM770 427L786 381L803 427ZM784 428L800 383L816 428ZM804 426L821 379L837 426ZM823 425L837 388L850 425ZM847 425L860 390L872 425ZM859 430L872 393L886 430ZM883 425L896 390L908 425ZM897 430L910 392L924 430ZM908 423L922 384L937 423ZM922 428L939 380L956 428ZM939 423L956 376L973 423ZM966 427L979 392L991 427ZM973 422L990 375L1007 422ZM995 421L1009 385L1022 421ZM1010 421L1028 371L1046 421ZM1023 417L1042 366L1060 417ZM1054 423L1067 386L1081 423ZM1074 422L1085 390L1097 422ZM1085 420L1100 377L1116 420ZM1102 415L1115 380L1127 415ZM1113 412L1128 371L1143 412ZM1136 417L1146 390L1156 417ZM1153 415L1171 365L1189 415ZM1173 416L1188 375L1202 416Z"/>
+<path class="near" d="M0 452L160 436L340 448L520 432L700 446L900 434L1060 446L1200 438L1200 520L0 520Z"/>
+<path class="tree1" d="M-17 457L-0 411L16 457ZM8 454L30 391L53 454ZM34 453L57 389L80 453ZM59 452L80 395L100 452ZM81 454L107 383L133 454ZM110 452L126 407L142 452ZM133 457L157 391L180 457ZM160 451L186 379L212 451ZM179 450L204 380L229 450ZM222 450L237 407L253 450ZM239 448L258 396L277 448ZM262 448L291 369L319 448ZM297 446L318 390L338 446ZM318 446L339 387L360 446ZM346 447L370 381L394 447ZM358 451L387 371L415 451ZM398 447L414 403L430 447ZM428 447L444 404L460 447ZM448 455L470 397L491 455ZM479 453L494 409L510 453ZM499 451L523 384L547 451ZM530 451L553 386L577 451ZM557 452L575 400L594 452ZM590 460L606 415L622 460ZM610 460L629 410L647 460ZM633 454L654 398L674 454ZM654 459L680 385L707 459ZM671 458L699 380L727 458ZM711 460L731 402L752 460ZM748 461L762 421L777 461ZM765 460L786 401L807 460ZM786 461L805 407L825 461ZM814 463L830 418L846 463ZM838 458L864 384L891 458ZM865 462L891 391L916 462ZM889 464L910 405L931 464ZM915 465L936 408L957 465ZM943 464L964 408L984 464ZM966 458L993 381L1021 458ZM985 456L1014 374L1044 456ZM1010 463L1040 380L1070 463ZM1055 454L1071 412L1086 454ZM1068 457L1092 390L1116 457ZM1111 455L1127 409L1144 455ZM1133 453L1149 409L1164 453ZM1159 456L1175 413L1190 456Z"/>
+<path class="snow" d="M0 478L200 468L420 476L640 466L860 476L1040 468L1200 474L1200 520L0 520Z"/>
+<g class="town"><rect x="468" y="446" width="54" height="26"/><path d="M462 446L495 428L528 446Z"/><rect x="536" y="452" width="40" height="20"/><path d="M531 452L556 438L581 452Z"/><rect x="592" y="442" width="70" height="30"/><path d="M586 442L627 420L668 442Z"/><rect x="678" y="454" width="36" height="18"/><path d="M673 454L696 441L719 454Z"/></g>
+<g class="lights"><rect x="478" y="454" width="8" height="8"/><rect x="500" y="454" width="8" height="8"/><rect x="546" y="458" width="7" height="7"/><rect x="604" y="452" width="9" height="9"/><rect x="624" y="452" width="9" height="9"/><rect x="644" y="452" width="9" height="9"/><rect x="688" y="459" width="7" height="7"/></g>
+</svg>
+  <canvas id="flakes"></canvas>
+  <div class="herotext">
+    <h1>Cooke City</h1>
+    <div class="tag">Snow, cameras and avalanche danger, live. <span id="stamp"></span></div>
+    <div class="glance">
+      <div id="trip"></div>
+      <div id="g-depth">Fisher Creek: loading</div>
+      <div id="g-snow">Today's snow: loading</div>
+    </div>
+  </div>
+  <div class="legend" id="legend">
+    <p>Avalanche danger, painted on the peaks</p>
+    <div class="row"><span>Above 10,000 ft</span><span class="sw" id="sw-upper">loading</span></div>
+    <div class="row"><span>9,000 to 10,000 ft</span><span class="sw" id="sw-middle">loading</span></div>
+    <div class="row"><span>Below 9,000 ft</span><span class="sw" id="sw-lower">loading</span></div>
+  </div>
+  <button class="motion" id="motion" type="button">Pause snowfall</button>
+</header>
+
+<nav class="jump" aria-label="Sections"><div class="in">
+  <a href="#avalanche">Avalanche</a><a href="#cameras">Cameras</a><a href="#forecast">Forecast</a><a href="#measured">Snow depth</a><a href="#outlook">Outlook</a><a href="#sources">Sources</a>
+  <button id="refresh" type="button">Refresh</button>
+</div></nav>
+
+<main>
+<div id="alerts"></div>
+<section id="avalanche">
+  <h2>Avalanche danger, Cooke City zone</h2>
+  <div class="panel"><div id="avy" class="sub">Loading…</div></div>
+</section>
+
+<section id="cameras">
+  <h2>Live cameras</h2>
+  <div class="banner" style="margin-bottom:14px">Tap the corner button on any camera to enlarge it. If one shows black, reload the page once or twice.</div>
+  <div class="camgrid">
+    <div class="cam"><iframe data-src="https://v.angelcam.com/iframe?v=16lb8vb4l4&autoplay=1&mute=1" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Cooke City facing east"></iframe>
+      <div class="cap"><span>In town, facing east toward the Beartooth (live video)</span><a href="https://v.angelcam.com/iframe?v=16lb8vb4l4&autoplay=1&mute=1" target="_blank" rel="noopener">open</a></div></div>
+    <div class="cam"><iframe data-src="https://v.angelcam.com/iframe?v=n8l9xbenl0&autoplay=1&mute=1" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Cooke City facing west"></iframe>
+      <div class="cap"><span>In town, facing west toward Yellowstone (live video)</span><a href="https://v.angelcam.com/iframe?v=n8l9xbenl0&autoplay=1&mute=1" target="_blank" rel="noopener">open</a></div></div>
+    <div class="cam"><iframe data-src="https://www.youtube.com/embed/hzcsPl8MtXU?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Cooke City town webcam from the Sinclair station"></iframe>
+      <div class="cap"><span>Town cam above the Sinclair station, with Felix the Flamingo for snow depth (Upper Yellowstone Snowmobile Club)</span><a href="https://ridecookecity.com/" target="_blank" rel="noopener">open</a></div></div>
+    <div class="cam"><iframe data-src="https://v.angelcam.com/iframe?v=40le0pvor5&autoplay=1&mute=1" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer" title="Cooke City backcountry webcam"></iframe>
+      <div class="cap"><span>Backcountry cam with the SnowSquatch snow stake, Pilot and Index Peaks behind (Upper Yellowstone Snowmobile Club and ColdFear)</span><a href="https://ridecookecity.com/" target="_blank" rel="noopener">open</a></div></div>
+  </div>
+  <h3 style="margin-top:22px">On the winter road in: Gardiner, Mammoth, then east through the park</h3>
+  <div class="grid4" id="nps"></div>
+  <p class="note">The road cameras are National Park Service stills that reload every 5 minutes. Every camera reloads when you open or come back to this page. On a phone the Sinclair cam may show a still with a play button; tap it to go live.</p>
+</section>
+
+<section id="forecast">
+  <h2>Forecast snow, next 7 days</h2>
+  <p class="sub" style="margin:-6px 0 14px">Tap a day to read the National Weather Service forecast for it.</p>
+  <div class="grid2">
+    <div id="fc-town"><h3>In town</h3><div class="sub">Loading…</div></div>
+    <div id="fc-high"><h3>High country near Fisher Creek</h3><div class="sub">Loading…</div></div>
+  </div>
+  <p class="note" id="fc-note">Daily totals add up the NWS gridded snowfall amounts by Mountain-time day. The NWS grid only reaches about 7 days out.</p>
+</section>
+
+<section id="measured">
+  <h2>Snow on the ground, measured</h2>
+  <div class="grid2">
+    <div id="sn-480"><h3>Fisher Creek SNOTEL, 9,100 ft</h3><div class="sub">Loading…</div></div>
+    <div id="sn-670"><h3>Northeast Entrance SNOTEL, 7,350 ft</h3><div class="sub">Loading…</div></div>
+  </div>
+  <p class="note">Fisher Creek is the high-elevation station above town. There is no SNOTEL in Cooke City itself; Northeast Entrance is the nearest valley station, lower than town. Each stake is marked in feet and filled to the current depth. "Change" is the change in depth on the ground, which runs lower than actual snowfall because the pack settles.</p>
+  <div id="model"></div>
+</section>
+
+<section id="outlook">
+  <h2>Looking further out</h2>
+  <div class="outlook">
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/" target="_blank" rel="noopener"><img data-o="610day/610prcp.new.gif" alt="6 to 10 day precipitation outlook"></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener"><img data-o="814day/814prcp.new.gif" alt="8 to 14 day precipitation outlook"></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/" target="_blank" rel="noopener"><img data-o="610day/610temp.new.gif" alt="6 to 10 day temperature outlook"></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener"><img data-o="814day/814temp.new.gif" alt="8 to 14 day temperature outlook"></a>
+  </div>
+  <p class="note">NOAA Climate Prediction Center: odds of wetter or drier, and warmer or colder, than normal for days 6 to 10 and 8 to 14. Green over the northern Rockies means better odds of snow.</p>
+</section>
+
+<section id="sources">
+  <h2>Go to the source</h2>
+  <ul class="links">
+    <li><a href="https://www.mtavalanche.com/forecast/cooke-city" target="_blank" rel="noopener">GNFAC avalanche forecast, Cooke City</a></li>
+    <li><a href="https://www.mtavalanche.com/weather/stations/fisher-creek" target="_blank" rel="noopener">GNFAC Fisher Creek station page</a></li>
+    <li><a href="https://forecast.weather.gov/MapClick.php?lat=45.0624&lon=-109.9449" target="_blank" rel="noopener">NWS point forecast, high country</a></li>
+    <li><a href="https://forecast.weather.gov/MapClick.php?lat=45.0199&lon=-109.9319" target="_blank" rel="noopener">NWS point forecast, town</a></li>
+    <li><a href="https://wcc.sc.egov.usda.gov/reportGenerator/view/customSingleStationReport/daily/480:MT:SNTL/-14,0/SNWD::value,WTEQ::value" target="_blank" rel="noopener">NRCS Fisher Creek daily report</a></li>
+    <li><a href="https://wcc.sc.egov.usda.gov/reportGenerator/view/customSingleStationReport/daily/670:MT:SNTL/-14,0/SNWD::value,WTEQ::value" target="_blank" rel="noopener">NRCS Northeast Entrance daily report</a></li>
+    <li><a href="https://ridecookecity.com/" target="_blank" rel="noopener">Upper Yellowstone Snowmobile Club</a></li>
+    <li><a href="https://www.nps.gov/yell/learn/photosmultimedia/webcams.htm" target="_blank" rel="noopener">Yellowstone webcams page</a></li>
+    <li><a href="https://stxley.github.io/star-valley-snow/" target="_blank" rel="noopener">Star Valley snow and cams</a></li>
+    <li><a href="https://stxley.github.io/houghton-snow/" target="_blank" rel="noopener">Houghton and South Range snow and cams</a></li>
+  </ul>
+</section>
+</main>
+<div id="lb"><button type="button" id="lb-prev">Previous</button><button type="button" id="lb-close">Close</button><button type="button" id="lb-next">Next</button></div>
+
+<script>
+/* ---- living scene: sky by sun height, snowfall by today's forecast, danger bands on the peaks ---- */
+window.scene=(function(){
+  const LAT=45.02,LON=-109.93,root=document.documentElement.style;
+  function sunAlt(d){
+    const rad=Math.PI/180,J=d/864e5+2440587.5,n=J-2451545,L=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*rad;
+    const lam=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*rad,eps=23.439*rad;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    const gmst=(18.697374558+24.06570982441908*n)%24,lst=(gmst*15+LON)*rad,H=lst-ra;
+    return Math.asin(Math.sin(LAT*rad)*Math.sin(dec)+Math.cos(LAT*rad)*Math.cos(dec)*Math.cos(H))/rad;
+  }
+  const P={
+    night:{sky1:'#060d1f',sky2:'#101c3c',sky3:'#22305a',far:'#1b2742',peak:'#182238',cap:'#93a4c4',mid:'#101a2b',near:'#0b1420',tree1:'#050b12',tree2:'#0a121d',ground:'#8fa0bd',stars:1,glow:1},
+    twilight:{sky1:'#1d2a5c',sky2:'#7a5c8f',sky3:'#f2a08f',far:'#4a4a78',peak:'#33375e',cap:'#f6c6c0',mid:'#232a47',near:'#161d33',tree1:'#0a0f1c',tree2:'#11182b',ground:'#c9b6c8',stars:.35,glow:.9},
+    day:{sky1:'#3f86c9',sky2:'#86bde6',sky3:'#d6ebf7',far:'#7f9cbd',peak:'#54708f',cap:'#ffffff',mid:'#2f4a5f',near:'#1e3443',tree1:'#0e2029',tree2:'#16303b',ground:'#f2f7fa',stars:0,glow:0}};
+  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+  function sky(){
+    const alt=sunAlt(Date.now());let a,b,t;
+    if(alt<=-8){a=b=P.night;t=0}else if(alt<0){a=P.night;b=P.twilight;t=(alt+8)/8}else if(alt<8){a=P.twilight;b=P.day;t=alt/8}else{a=b=P.day;t=0}
+    for(const k in a)root.setProperty('--'+k,typeof a[k]==='number'?String(a[k]+(b[k]-a[k])*t):mix(a[k],b[k],t));
+  }
+  const cv=document.getElementById('flakes'),cx=cv.getContext('2d');let flakes=[],want=0,raf=0;
+  let on=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
+  function tick(){
+    raf=0;if(!on||!want){cx.clearRect(0,0,cv.width,cv.height);return}
+    while(flakes.length<want)flakes.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.8+Math.random()*2,v:.5+Math.random()*1.3,d:Math.random()*6.28});
+    flakes.length=want;cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();
+    for(const f of flakes){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.5+.25;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}if(f.x>cv.width)f.x=0;cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,6.28)}
+    cx.fill();raf=requestAnimationFrame(tick);
+  }
+  function run(){if(!raf)raf=requestAnimationFrame(tick)}
+  const btn=document.getElementById('motion');
+  function label(){btn.textContent=want?(on?'Pause snowfall':'Play snowfall'):'No snow falling today';btn.disabled=!want}
+  btn.addEventListener('click',()=>{on=!on;label();run()});
+  addEventListener('resize',size);size();sky();setInterval(sky,5*60*1000);label();
+  const LV={1:['1 Low','#50b848','#111'],2:['2 Moderate','#fff200','#111'],3:['3 Considerable','#f7941e','#111'],4:['4 High','#ed1c24','#fff'],5:['5 Extreme','#231f20','#fff']};
+  return {
+    setSnow(inches){want=inches>0.05?Math.round(Math.min(260,40+inches*45)):0;document.getElementById('g-snow').innerHTML=inches>0.05?'Today\'s snow in town: <b>'+inches.toFixed(1)+' in</b>':'Today\'s snow in town: <b>none forecast</b>';label();run()},
+    setDepth(d){document.getElementById('g-depth').innerHTML='Fisher Creek, 9,100 ft: <b>'+Math.round(d)+' in</b> on the ground'},
+    setDanger(cur,stale){for(const k of ['upper','middle','lower']){const l=LV[cur&&cur[k]],sw=document.getElementById('sw-'+k),bd=document.getElementById('band-'+k);sw.textContent=l?l[0]:'No rating';sw.style.background=l?l[1]:'#5b6b78';sw.style.color=l?l[2]:'#fff';bd.style.fill=l?l[1]:'transparent'}
+      document.querySelector('#legend p').textContent=stale?'Avalanche danger, latest posted forecast':'Avalanche danger today, painted on the peaks'}
+  };
+})();
+function stake(d){
+  const H=150,max=120,h=Math.max(0,Math.min(max,d||0))/max*H;let t='';
+  for(let f=0;f<=10;f+=2){const y=10+H-f*12/max*H;t+='<line x1="30" x2="36" y1="'+y+'" y2="'+y+'"/><text x="40" y="'+(y+4)+'">'+f+' ft</text>'}
+  return '<svg class="stake" width="78" height="172" viewBox="0 0 78 172" role="img" aria-label="Snow stake showing '+Math.round(d||0)+' inches"><rect class="pole" x="8" y="10" width="20" height="'+H+'" rx="3"/><rect class="fill" x="8" y="'+(10+H-h)+'" width="20" height="'+h+'" rx="3"/>'+t+'</svg>';
+}
+function decorate(){document.querySelectorAll('.cam').forEach(c=>{if(!c.querySelector('.expand'))c.insertAdjacentHTML('afterbegin','<button class="expand" type="button" aria-label="Enlarge this camera">⤢</button>')})}
+(function(){
+  const all=()=>[...document.querySelectorAll('.cam')];
+  const close=()=>{all().forEach(c=>c.classList.remove('full'));document.body.classList.remove('lb')};
+  const open=c=>{close();c.classList.add('full');document.body.classList.add('lb')};
+  const step=n=>{const a=all(),i=a.findIndex(c=>c.classList.contains('full'));if(i>=0)open(a[(i+n+a.length)%a.length])};
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.expand');if(b)open(b.parentNode)});
+  document.getElementById('lb-close').addEventListener('click',close);
+  document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+  document.getElementById('lb-next').addEventListener('click',()=>step(1));
+  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('lb'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.bar[data-day]');if(!b)return;const box=b.closest('[id^="fc-"]');box.querySelectorAll('.bar').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('.daytext').innerHTML=(box._byP&&box._byP[b.dataset.day]||[]).join('')||'<p>The written forecast does not reach this day yet.</p>'});
+})();
+</script>
+<script>
+
+const TZ='America/Denver';
+const LEAVE='2027-01-15', RIDE0='2027-01-18', RIDE1='2027-01-22';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const dayLab=k=>{const d=new Date(k+'T12:00:00Z');return d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})+' '+(d.getUTCMonth()+1)+'/'+d.getUTCDate()};
+const inTrip=k=>k>=LEAVE&&k<=RIDE1;
+const fmt=(v,d=1)=>v==null||isNaN(v)?'–':Number(v).toFixed(d);
+
+function trip(){
+  const today=dayKey(new Date());
+  const days=Math.round((Date.parse(LEAVE+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/864e5);
+  $('trip').innerHTML=days>0?'Leave <b>Fri Jan 15</b>, ride <b>Jan 18–22</b>, <b>'+days+' days</b> out':'Trip window: leave Fri Jan 15, ride Jan 18–22';
+}
+
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>45000){hiddenAt=0;loadAll()}});
+window.addEventListener('pageshow',e=>{if(e.persisted)loadAll()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*=".jpg"]');if(a)a.href=a.href.split('?')[0]+'?'+Date.now()});
+const fresh=u=>u+(u.indexOf('?')<0?'?':'&')+'cb='+Date.now();
+function cams(){
+  document.querySelectorAll('iframe[data-src]').forEach(f=>{f.src=fresh(f.dataset.src)});
+  const list=[['mammoth_arch.jpg','North Entrance (Gardiner), looking out of the park'],['mammoth_electric.jpg','North Entrance, Electric Peak'],['mammoth_parade.jpg','Mammoth Hot Springs']];
+  $('nps').innerHTML=list.map(([f,n])=>'<div class="cam"><img alt="'+esc(n)+'" src="https://www.nps.gov/webcams-yell/'+f+'?'+Date.now()+'"><div class="cap"><span>'+esc(n)+'</span><a href="https://www.nps.gov/webcams-yell/'+f+'" target="_blank" rel="noopener">open</a></div></div>').join('');
+  decorate();
+}
+
+async function getJSON(u,ms=20000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{headers:{Accept:'application/geo+json, application/json'},signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){throw new Error(e.name==='AbortError'?'no answer':e.message)}finally{clearTimeout(t)}}
+
+async function forecast(elId,title,lat,lon){
+  const el=$(elId);
+  try{
+    const pt=await getJSON('https://api.weather.gov/points/'+lat+','+lon);
+    const [grid,fc]=await Promise.all([getJSON(pt.properties.forecastGridData),getJSON(pt.properties.forecast)]);
+    const elevFt=Math.round(grid.properties.elevation.value*3.28084/10)*10;
+    const byDay={};
+    for(const v of grid.properties.snowfallAmount.values){
+      const k=dayKey(new Date(v.validTime.split('/')[0]));
+      byDay[k]=(byDay[k]||0)+(v.value||0)/25.4;
+    }
+    const today=dayKey(new Date());const keys=Object.keys(byDay).sort().filter(k=>k>=today);if(!keys.length)throw new Error('no snow amounts issued yet');
+    const total=keys.reduce((s,k)=>s+byDay[k],0);
+    const max=Math.max(1,...keys.map(k=>byDay[k]));
+    const bars=keys.map(k=>'<button type="button" class="bar'+(inTrip(k)?' trip-day':'')+'" data-day="'+k+'"><b>'+fmt(byDay[k])+'"</b><i style="height:'+(byDay[k]/max*72)+'%"></i><span>'+dayLab(k)+'</span></button>').join('');
+    const byP={};for(const p of fc.properties.periods){const k=dayKey(new Date(p.startTime));(byP[k]=byP[k]||[]).push('<p><b>'+esc(p.name)+':</b> '+esc(p.detailedForecast)+'</p>')}const periods='<div class="daytext" aria-live="polite">'+((byP[keys[0]]||[]).join('')||'<p>The written forecast does not reach this day yet.</p>')+'</div>';
+    const upd=new Date(grid.properties.updateTime).toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    el.innerHTML='<h3>'+esc(title)+' <span class="sub">NWS grid cell at about '+elevFt.toLocaleString()+' ft</span></h3>'+
+      '<div class="stats"><div class="stat"><div class="lab">Forecast total, '+dayLab(keys[0])+' to '+dayLab(keys[keys.length-1])+'</div><div class="big">'+fmt(total)+'"</div></div></div>'+
+      '<div class="bars">'+bars+'</div>'+periods+
+      '<div class="note">National Weather Service Billings, updated '+esc(upd)+' Mountain.</div>';
+    el._byP=byP;const fb=el.querySelector('.bar');if(fb)fb.classList.add('on');if(elId==='fc-town'&&window.scene)scene.setSnow(byDay[today]||0);
+    return keys;
+  }catch(e){
+    el.innerHTML='<h3>'+esc(title)+'</h3><div class="err">Could not load the NWS forecast ('+esc(e.message)+'). Use the NWS links at the bottom.</div>';
+    return [];
+  }
+}
+
+function snotelCard(elId,title,rows){
+  const el=$(elId);
+  const have=rows.filter(r=>r.depth!=null);
+  if(!have.length){el.innerHTML='<h3>'+esc(title)+'</h3><div class="err">The station returned no snow depth for this period.</div>';return}
+  const last=have[have.length-1];
+  const back=n=>{const i=have.length-1-n;return i>=0?last.depth-have[i].depth:null};
+  const sign=v=>v==null?'–':(v>0?'+':'')+fmt(v,0)+'"';
+  const body=rows.slice().reverse().map((r,i,a)=>{const prev=a[i+1];const ch=prev&&r.depth!=null&&prev.depth!=null?r.depth-prev.depth:null;return '<tr><td>'+dayLab(r.date)+'</td><td>'+fmt(r.depth,0)+'</td><td>'+sign(ch)+'</td><td>'+fmt(r.swe)+'</td></tr>'}).join('');
+  el.innerHTML='<h3>'+esc(title)+'</h3><div class="stakerow">'+stake(last.depth)+'<div style="flex:1;min-width:0"><div class="stats">'+
+    '<div class="stat"><div class="lab">Snow depth</div><div class="big">'+fmt(last.depth,0)+'"</div></div>'+
+    '<div class="stat"><div class="lab">Water (SWE)</div><div class="big">'+fmt(last.swe)+'"</div></div>'+
+    '<div class="stat"><div class="lab">Depth change 24 h / 3 d / 7 d</div><div class="big" style="font-size:22px">'+sign(back(1))+' / '+sign(back(3))+' / '+sign(back(7))+'</div></div></div>'+
+    '</div></div><details class="tbl"><summary>Daily readings, last two weeks</summary><table><tr><th>Start of day</th><th>Depth (in)</th><th>Change</th><th>SWE (in)</th></tr>'+body+'</table></details>'+
+    '<div class="note">Latest reading: '+dayLab(last.date)+'. Provisional NRCS data.</div>';
+  if(elId==='sn-480'&&window.scene)scene.setDepth(last.depth);
+}
+
+async function avy(){
+  const el=$('avy'),fb='https://www.mtavalanche.com/forecast/cooke-city';
+  const LV={1:['Low','#50b848','#111'],2:['Moderate','#fff200','#111'],3:['Considerable','#f7941e','#111'],4:['High','#ed1c24','#fff'],5:['Extreme','#231f20','#fff']};
+  const BANDS=['Upper elevation, above 10,000 ft','Middle elevation, 9,000 to 10,000 ft','Lower elevation, below 9,000 ft'];
+  const chip=v=>{const l=LV[v];return l?'<span style="display:inline-block;font-weight:800;padding:6px 12px;border-radius:6px;background:'+l[1]+';color:'+l[2]+'">'+v+' - '+l[0]+'</span>':'<span style="display:inline-block;font-weight:700;padding:6px 12px;border-radius:6px;background:#888;color:#111">No rating</span>'};
+  const rows=d=>[['upper',BANDS[0]],['middle',BANDS[1]],['lower',BANDS[2]]].map(b=>'<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0"><span style="min-width:200px;font-size:13.5px">'+b[1]+'</span>'+chip(d[b[0]])+'</div>').join('');
+  try{
+    const d=await getJSON('https://api.avalanche.org/v2/public/product?type=forecast&center_id=GNFAC&zone_id=2827');
+    const cur=(d.danger||[]).find(x=>x.valid_day==='current'),tom=(d.danger||[]).find(x=>x.valid_day==='tomorrow');
+    if(!cur)throw new Error('no forecast posted');
+    const pubKey=dayKey(new Date(d.published_time)),today=dayKey(new Date()),expired=d.expires_time&&Date.now()>Date.parse(d.expires_time);
+    if(window.scene)scene.setDanger(cur,pubKey!==today);
+    const nextKey=new Date(Date.parse(pubKey+'T12:00:00Z')+864e5).toISOString().slice(0,10);
+    const z=(d.forecast_zone||[])[0]||{},link=String(z.url||'').indexOf('https://')===0?z.url:fb;
+    const text=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.trim();
+    let h='<h3>'+(pubKey===today?'Today, ':'Latest forecast: ')+dayLab(pubKey)+'</h3>'+rows(cur);
+    if(pubKey!==today)h+='<div class="err" style="margin:8px 0">This is the most recent forecast the center has posted. Today\'s was not out yet when this page loaded.</div>';
+    if(tom&&nextKey>=today)h+='<h3 style="margin-top:12px">The center\'s outlook for '+dayLab(nextKey)+'</h3>'+rows(tom);
+    const bl=text(d.bottom_line);
+    if(bl)h+='<p style="margin:10px 0 0;font-size:14px"><b>Bottom line'+(pubKey!==today?' ('+dayLab(pubKey)+')':'')+':</b> '+esc(bl)+'</p>';
+    h+='<div class="note">Gallatin National Forest Avalanche Center. Posted '+esc(new Date(d.published_time).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' Mountain'+(expired?', expired':'')+'. <a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div>';
+    el.className='';el.innerHTML=h;
+  }catch(e){
+    if(window.scene)scene.setDanger(null,true);el.className='err';el.innerHTML='Could not load the avalanche forecast ('+esc(e.message)+'). <a href="'+fb+'" target="_blank" rel="noopener">Open the avalanche center forecast</a>';
+  }
+}
+async function alerts(){
+  try{
+    const a=await getJSON('https://api.weather.gov/alerts/active?point=45.0199,-109.9319');
+    $('alerts').innerHTML=(a.features||[]).map(f=>'<div class="banner alert" style="margin-bottom:8px"><b>'+esc(f.properties.event)+'</b>: '+esc(f.properties.headline||'')+'</div>').join('');
+  }catch(e){$('alerts').innerHTML=''}
+}
+async function nowTemp(){
+  try{
+    const o=await getJSON('https://api.weather.gov/stations/FSHM8/observations/latest');
+    const c=o.properties.temperature.value;if(c==null)return;
+    const t=new Date(o.properties.timestamp).toLocaleString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+    const n=document.querySelector('#sn-480 .note');if(n&&!n.dataset.t){n.dataset.t=1;n.textContent='Air temperature '+Math.round(c*9/5+32)+'°F at '+t+' Mountain. '+n.textContent}
+  }catch(e){}
+}
+function outlooks(){document.querySelectorAll('img[data-o]').forEach(i=>{i.src='https://www.cpc.ncep.noaa.gov/products/predictions/'+i.dataset.o+'?'+new Date().toISOString().slice(0,10)})}
+const SN={'480:MT:SNTL':['sn-480','Fisher Creek SNOTEL, 9,100 ft'],'670:MT:SNTL':['sn-670','Northeast Entrance SNOTEL, 7,350 ft']};
+function snotelRender(data,savedNote){
+  if(!Array.isArray(data)||!data.length)throw new Error('empty response');
+  let n=0;
+  for(const st of data){
+    const nm=SN[st.stationTriplet];if(!nm)continue;
+    const m={};
+    for(const d of st.data||[]){
+      const code=d.stationElement&&d.stationElement.elementCode;
+      for(const v of d.values||[]){const k=String(v.date).slice(0,10);m[k]=m[k]||{date:k};if(code==='SNWD')m[k].depth=v.value;if(code==='WTEQ')m[k].swe=v.value}
+    }
+    snotelCard(nm[0],nm[1],Object.values(m).sort((a,b)=>a.date<b.date?-1:1));n++;
+    if(savedNote)$(nm[0]).insertAdjacentHTML('beforeend','<div class="note">'+esc(savedNote)+'</div>');
+  }
+  if(!n)throw new Error('no stations in response');
+}
+async function hourly(){
+  try{
+    const b=new Date(Date.now()-864e5),e=new Date(Date.now()+864e5);
+    const d=await getJSON('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets='+Object.keys(SN).join(',')+'&elements=SNWD,WTEQ&duration=HOURLY&beginDate='+dayKey(b)+'&endDate='+dayKey(e),12000);
+    for(const st of d){
+      const nm=SN[st.stationTriplet];if(!nm)continue;
+      const last={};
+      for(const x of st.data||[]){const c=x.stationElement&&x.stationElement.elementCode;const v=(x.values||[]).filter(v=>v.value!=null).pop();if(v)last[c]=v}
+      const el=$(nm[0]),big=el.querySelectorAll('.big');
+      if(!last.SNWD||big.length<2)continue;
+      big[0].textContent=fmt(last.SNWD.value,0)+'"';const sk=el.querySelector('.stake');if(sk)sk.outerHTML=stake(last.SNWD.value);if(nm[0]==='sn-480'&&window.scene)scene.setDepth(last.SNWD.value);
+      if(last.WTEQ)big[1].textContent=fmt(last.WTEQ.value)+'"';
+      const t=String(last.SNWD.date),h=+t.slice(11,13);
+      const lab=dayLab(t.slice(0,10))+' '+((h%12)||12)+':'+t.slice(14,16)+(h<12?' AM':' PM');
+      el.querySelectorAll('.hr').forEach(n=>n.remove());
+      el.insertAdjacentHTML('beforeend','<div class="note hr">Depth and water at the top are the latest hourly reading: '+esc(lab)+', station clock. The table and the depth changes use NRCS daily values, which can run a day behind.</div>');
+    }
+  }catch(e){}
+}
+async function snotel(){
+  const end=new Date(), beg=new Date(Date.now()-14*864e5);
+  const u='https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=480:MT:SNTL,670:MT:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate='+dayKey(beg)+'&endDate='+dayKey(end);
+  try{
+    snotelRender(await getJSON(u,12000));
+    hourly();
+    $('model').innerHTML='';
+  }catch(e){
+    try{
+      const c=await getJSON('https://raw.githubusercontent.com/stxley/cooke-city-snow/main/data/snotel.json?'+Math.floor(Date.now()/3e5));
+      const when=new Date(c.fetched).toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      snotelRender(c.data,'The NRCS server is not answering right now. Showing the copy this site saved '+when+' Mountain; it is refreshed a few times a day.');
+      $('model').innerHTML='';
+    }catch(e2){
+      for(const k in SN)$(SN[k][0]).innerHTML='<h3>'+esc(SN[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>';
+      modelFallback();
+    }
+  }
+}
+async function modelFallback(){
+  try{
+    const q=(lat,lon)=>getJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=snowfall_sum&past_days=7&forecast_days=1&precipitation_unit=inch&timezone=America%2FDenver');
+    const [t,h]=await Promise.all([q(45.0199,-109.9319),q(45.0624,-109.9449)]);
+    const row=(name,d)=>{const s=d.daily.snowfall_sum;const tot=s.reduce((a,b)=>a+(b||0),0);return '<tr><td>'+esc(name)+' (model point at '+Math.round(d.elevation*3.28084/10)*10+' ft)</td>'+s.map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td><b>'+fmt(tot)+'</b></td></tr>'};
+    $('model').innerHTML='<h3 style="margin-top:14px">Stand-in while SNOTEL is unreachable: weather-model estimate of daily snowfall (inches)</h3><table><tr><th></th>'+t.daily.time.map(k=>'<th>'+dayLab(k)+'</th>').join('')+'<th>Total</th></tr>'+row('Town',t)+row('High country',h)+'</table><div class="note">From Open-Meteo. This is a model estimate, not a measurement, and it usually runs low for mountain terrain.</div>';
+  }catch(e){$('model').innerHTML=''}
+}
+
+async function loadAll(){
+  trip();cams();outlooks();avy();alerts();
+  $('stamp').textContent='Loaded '+new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' your time.';
+  const [keys]=await Promise.all([forecast('fc-town','In town',45.0199,-109.9319),forecast('fc-high','High country near Fisher Creek',45.0624,-109.9449),snotel().then(nowTemp)]);
+  const base='Daily totals add up the NWS gridded snowfall amounts by Mountain-time day. The NWS grid only reaches about 7 days out. ';
+  if(keys.some(inTrip))$('fc-note').textContent=base+'Gold bars fall inside your trip (Jan 15–22).';
+  else $('fc-note').textContent=base+'Your trip (Jan 15–22) is not in range yet; trip days will show as gold bars once they are, starting around Jan 9.';
+}
+$('refresh').addEventListener('click',loadAll);
+loadAll();
+setInterval(()=>{document.querySelectorAll('#nps img').forEach(i=>{i.src=i.src.split('?')[0]+'?'+Date.now()})},5*60*1000);
+setInterval(()=>{forecast('fc-town','In town',45.0199,-109.9319);forecast('fc-high','High country near Fisher Creek',45.0624,-109.9449);snotel().then(nowTemp);avy();alerts()},60*60*1000);
+
+</script>
+</body>
+</html>
